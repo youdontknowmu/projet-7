@@ -1,0 +1,27 @@
+[project]
+name = "projet-7"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "youdontknowmu", email = "youdontknowmu@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-mistralai>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
+    "mistralai>=3.11.0",
+    "pandas>=3.1.2",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+projet-7 = "projet_7:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
