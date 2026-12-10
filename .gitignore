@@ -18,6 +18,7 @@ wheels/
 # Données générées (reconstruites par les scripts)
 data/raw/
 data/index/
+data/processed/
 
 # Divers
 .DS_Store
