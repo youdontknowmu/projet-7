@@ -1,0 +1,12 @@
+# Ce qui ne doit PAS être copié dans l'image Docker
+.env
+.venv/
+.git/
+.github/
+__pycache__/
+*.pyc
+.pytest_cache/
+notebooks/
+docs/
+tests/
+data/raw/
