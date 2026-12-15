@@ -7,6 +7,7 @@ Lancement (depuis la racine du projet) :
     uv run python scripts/clean_events.py
 """
 import html
+import json
 import re
 from pathlib import Path
 
@@ -57,6 +58,24 @@ def periode_lisible(debut, fin) -> str:
     return f"le {d}" if d == f else f"du {d} au {f}"
 
 
+def extraire_seances(timings) -> str:
+    """Liste des débuts de séance, en heure de Paris, séparés par '|'.
+
+    Un événement récurrent ("tous les samedis") a plusieurs séances : on les garde
+    pour savoir précisément quand il a lieu (le LLM ne doit pas les deviner)."""
+    if isinstance(timings, str):
+        try:
+            timings = json.loads(timings)
+        except ValueError:
+            return ""
+    if not isinstance(timings, list):
+        return ""
+    debuts = pd.to_datetime([t.get("begin") for t in timings if isinstance(t, dict)],
+                            utc=True, errors="coerce").dropna()
+    debuts = sorted(debuts.tz_convert("Europe/Paris"))
+    return "|".join(d.strftime("%Y-%m-%dT%H:%M") for d in debuts)
+
+
 def construire_texte(ligne) -> str:
     """Le texte complet d'un événement, celui qui sera vectorisé."""
     morceaux = [
@@ -99,6 +118,8 @@ def nettoyer(df: pd.DataFrame) -> pd.DataFrame:
         "age_max": df["age_max"],
         "url": df["canonicalurl"].fillna(""),
         "agenda": df["originagenda_title"].fillna(""),
+        "seances": (df["timings"].map(extraire_seances) if "timings" in df
+                    else ""),
     })
 
     # 3. On retire les événements sans aucune description ni date valide

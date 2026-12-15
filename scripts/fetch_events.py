@@ -30,6 +30,7 @@ CHAMPS = [
     "location_name", "location_address", "location_city",
     "location_postalcode", "location_department", "location_coordinates",
     "age_min", "age_max", "canonicalurl", "originagenda_title",
+    "timings",   # toutes les séances (dates et heures exactes)
 ]
 
 
