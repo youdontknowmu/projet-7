@@ -1,0 +1,37 @@
+{
+  "date_evaluation": "2026-12-15",
+  "nb_questions": 14,
+  "taux_evenement_retrouve": 1.0,
+  "moyennes": {
+    "faithfulness": 0.845,
+    "answer_relevancy": 0.695,
+    "llm_context_precision_with_reference": 0.745,
+    "context_recall": 0.929
+  },
+  "moyennes_par_type": {
+    "factuelle": {
+      "faithfulness": 0.943,
+      "answer_relevancy": 0.783,
+      "llm_context_precision_with_reference": 1.0,
+      "context_recall": 1.0
+    },
+    "hors_perimetre": {
+      "faithfulness": 0.514,
+      "answer_relevancy": 0.0,
+      "llm_context_precision_with_reference": 0.402,
+      "context_recall": 0.5
+    },
+    "recommandation": {
+      "faithfulness": 0.899,
+      "answer_relevancy": 0.842,
+      "llm_context_precision_with_reference": 0.479,
+      "context_recall": 1.0
+    },
+    "sans_reponse": {
+      "faithfulness": 0.6,
+      "answer_relevancy": 0.885,
+      "llm_context_precision_with_reference": 0.962,
+      "context_recall": 1.0
+    }
+  }
+}

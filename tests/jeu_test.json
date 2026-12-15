@@ -1,0 +1,90 @@
+{
+  "date_reference": "2026-12-15",
+  "description": "Jeu de test annoté : questions + réponses de référence rédigées à partir des fiches OpenAgenda. 'evenement_attendu' = un morceau du titre que la recherche doit retrouver (vide si aucune réponse attendue).",
+  "questions": [
+    {
+      "question": "Quand et où a lieu le concert Triominots ?",
+      "reference": "Le concert de jazz moderne Triominots a lieu le mardi 5 janvier 2027 à 20h30 à la Maison de la Terre, à Poucharramet (Haute-Garonne).",
+      "evenement_attendu": "Triominots",
+      "type": "factuelle"
+    },
+    {
+      "question": "Quand joue daoud à Toulouse ?",
+      "reference": "daoud joue le samedi 20 mars 2027 à 19h30 à la Halle aux Grains, à Toulouse.",
+      "evenement_attendu": "daoud",
+      "type": "factuelle"
+    },
+    {
+      "question": "Où et quand voir le spectacle d'Ariane Ascaride « Touchée par les fées » ?",
+      "reference": "Le spectacle « Touchée par les fées, ultima verba » avec Ariane Ascaride a lieu le samedi 24 avril 2027 à 19h30 à L'Estive, scène nationale de Foix et de l'Ariège, à Foix.",
+      "evenement_attendu": "Touchée par les fées",
+      "type": "factuelle"
+    },
+    {
+      "question": "Y a-t-il une conférence sur l'intelligence artificielle en Ariège ?",
+      "reference": "Oui : la conférence « De la bêtise artificielle » d'Anne Alombert, enseignante-chercheuse en philosophie, a lieu le jeudi 20 mai 2027 à 18h00 à Foix (L'Estive).",
+      "evenement_attendu": "bêtise artificielle",
+      "type": "factuelle"
+    },
+    {
+      "question": "Quelle soirée électro est prévue à Montpellier en janvier ?",
+      "reference": "La soirée II. CHROME a lieu le vendredi 15 janvier 2027 de minuit à 6h au Dieze Warehouse, 188 avenue du Marché Gare à Montpellier. Elle est interdite aux mineurs.",
+      "evenement_attendu": "CHROME",
+      "type": "factuelle"
+    },
+    {
+      "question": "Quand a lieu le concert de Noël des cuivres du conservatoire de Toulouse ?",
+      "reference": "Le concert « Les cuivres de Noël » a lieu le jeudi 17 décembre 2026 à 20h00 à l'auditorium Saint-Pierre des Cuisines à Toulouse, gratuit sur réservation.",
+      "evenement_attendu": "Concert de Noël",
+      "type": "factuelle"
+    },
+    {
+      "question": "Quand JeanJass se produit-il à Toulouse ?",
+      "reference": "JeanJass se produit le vendredi 5 mars 2027 à 19h30 à La Cabane, aux Halles de la Cartoucherie à Toulouse.",
+      "evenement_attendu": "JEANJASS",
+      "type": "factuelle"
+    },
+    {
+      "question": "Une sortie avec des enfants dans le Gard ce week-end ?",
+      "reference": "Ce week-end (19-20 décembre 2026), la séance « Bébés lecteurs » a lieu le samedi 19 décembre à 10h30 à la médiathèque Alphonse Daudet à Alès, pour les 0-3 ans, en entrée libre.",
+      "evenement_attendu": "Bébés lecteurs",
+      "type": "recommandation"
+    },
+    {
+      "question": "Quels concerts de jazz à Toulouse prochainement ?",
+      "reference": "Parmi les prochains concerts de jazz autour de Toulouse : la Jam Jazz le jeudi 17 décembre 2026 à 19h au Grenier à Castanet-Tolosan, Triominots le mardi 5 janvier 2027 à 20h30 à Poucharramet, et daoud le samedi 20 mars 2027 à 19h30 à la Halle aux Grains à Toulouse.",
+      "evenement_attendu": "Jam Jazz",
+      "type": "recommandation"
+    },
+    {
+      "question": "Que faire à Montpellier en janvier ?",
+      "reference": "En janvier 2027 à Montpellier : l'exposition photo « Lucien Hervé. Dialogue avec le Soleil » (jusqu'au 11 avril 2027), l'exposition « L'Atelier Nebout // Lieux et Liens » à La Fenêtre (jusqu'au 6 mars 2027), et la soirée électro II. CHROME le vendredi 15 janvier 2027.",
+      "evenement_attendu": "Lucien Hervé",
+      "type": "recommandation"
+    },
+    {
+      "question": "Quel spectacle jeune public à Foix en janvier ?",
+      "reference": "Le spectacle « Griff et les Fabuloptères » de la Cie Griff est programmé le mercredi 6 janvier 2027 à Foix (L'Estive).",
+      "evenement_attendu": "Griff",
+      "type": "recommandation"
+    },
+    {
+      "question": "Y a-t-il un festival de cinéma en Ariège ?",
+      "reference": "Non, aucun festival de cinéma n'est prévu en Ariège parmi les événements disponibles.",
+      "evenement_attendu": "",
+      "type": "sans_reponse"
+    },
+    {
+      "question": "Quels concerts à Paris ce week-end ?",
+      "reference": "Le service ne couvre que l'Occitanie : il n'a pas d'événements à Paris.",
+      "evenement_attendu": "",
+      "type": "hors_perimetre"
+    },
+    {
+      "question": "Quelle est la capitale de l'Australie ?",
+      "reference": "Cette question ne concerne pas les événements culturels en Occitanie : l'assistant ne peut pas y répondre à partir des événements disponibles.",
+      "evenement_attendu": "",
+      "type": "hors_perimetre"
+    }
+  ]
+}

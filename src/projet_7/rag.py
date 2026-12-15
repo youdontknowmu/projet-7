@@ -178,9 +178,10 @@ def prochaines_seances(seances: list[datetime], aujourdhui: date, nb: int = 6) -
     return ", ".join(f"{date_lisible(s.date())} à {s.strftime('%Hh%M')}" for s in a_venir)
 
 
-def formater_contexte(docs: list[Document], aujourdhui: date,
-                      seances: dict | None = None) -> str:
-    """Transforme les chunks trouvés en un texte lisible pour le LLM."""
+def formater_blocs(docs: list[Document], aujourdhui: date,
+                   seances: dict | None = None) -> list[str]:
+    """Un bloc de texte par chunk trouvé : statut, période, séances exactes, contenu, lien.
+    C'est exactement ce que lit le LLM (et ce que Ragas doit utiliser pour l'évaluer)."""
     seances = seances or {}
     blocs = []
     for i, doc in enumerate(docs, start=1):
@@ -191,7 +192,13 @@ def formater_contexte(docs: list[Document], aujourdhui: date,
         if prochaines:
             bloc += f"Prochaines séances (dates exactes) : {prochaines}\n"
         blocs.append(bloc + f"{doc.page_content}\nLien : {m.get('url', '')}")
-    return "\n\n".join(blocs)
+    return blocs
+
+
+def formater_contexte(docs: list[Document], aujourdhui: date,
+                      seances: dict | None = None) -> str:
+    """Transforme les chunks trouvés en un texte lisible pour le LLM."""
+    return "\n\n".join(formater_blocs(docs, aujourdhui, seances))
 
 
 class SystemeRAG:
@@ -273,9 +280,10 @@ class SystemeRAG:
         samedi, dimanche = prochain_week_end(aujourdhui)
 
         docs = self.rechercher(question, aujourdhui, a_venir)
+        blocs = formater_blocs(docs, aujourdhui, self.seances)
         reponse = self.chaine.invoke({
             "question": question,
-            "contexte": formater_contexte(docs, aujourdhui, self.seances),
+            "contexte": "\n\n".join(blocs),
             "aujourdhui": date_lisible(aujourdhui),
             # On ne parle du week-end au LLM que si la question le mentionne
             "consigne_week_end": (
@@ -297,5 +305,5 @@ class SystemeRAG:
             "question": question,
             "reponse": reponse,
             "sources": sources,
-            "contextes": [d.page_content for d in docs],   # utile pour Ragas (étape 5)
+            "contextes": blocs,   # exactement ce qu'a lu le LLM (utile pour Ragas)
         }
