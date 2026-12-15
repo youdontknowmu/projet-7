@@ -1,0 +1,51 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\GitProjets\projet 7\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\GitProjets\projet 7
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, langsmith-0.16.9
+collecting ... collected 34 items
+
+tests/test_api.py::test_health PASSED                                    [  2%]
+tests/test_api.py::test_metadata PASSED                                  [  5%]
+tests/test_api.py::test_ask_renvoie_reponse_et_sources PASSED            [  8%]
+tests/test_api.py::test_ask_refuse_les_mauvaises_requetes[corps0] PASSED [ 11%]
+tests/test_api.py::test_ask_refuse_les_mauvaises_requetes[corps1] PASSED [ 14%]
+tests/test_api.py::test_ask_refuse_les_mauvaises_requetes[corps2] PASSED [ 17%]
+tests/test_api.py::test_rebuild_protege_par_jeton PASSED                 [ 20%]
+tests/test_api.py::test_ask_indisponible_si_rag_absent PASSED            [ 23%]
+tests/test_build_index.py::test_un_texte_court_donne_un_seul_chunk PASSED [ 26%]
+tests/test_build_index.py::test_un_texte_long_est_decoupe_avec_entete_repete PASSED [ 29%]
+tests/test_build_index.py::test_metadonnees_des_chunks PASSED            [ 32%]
+tests/test_build_index.py::test_construction_puis_reprise PASSED         [ 35%]
+tests/test_build_index.py::test_nouvel_essai_apres_une_coupure PASSED    [ 38%]
+tests/test_clean.py::test_nettoyer_html_enleve_les_balises PASSED        [ 41%]
+tests/test_clean.py::test_nettoyer_html_valeur_vide PASSED               [ 44%]
+tests/test_clean.py::test_departement_corrige_par_code_postal PASSED     [ 47%]
+tests/test_clean.py::test_extraire_seances_heure_de_paris PASSED         [ 50%]
+tests/test_clean.py::test_nettoyer_supprime_doublons_et_evenements_incomplets PASSED [ 52%]
+tests/test_clean.py::test_texte_contient_titre_date_et_lieu PASSED       [ 55%]
+tests/test_fetch.py::test_filtre_region_et_fenetre_de_dates PASSED       [ 58%]
+tests/test_fetch.py::test_telecharger_demande_les_bons_champs PASSED     [ 61%]
+tests/test_fetch.py::test_compter_lit_total_count PASSED                 [ 64%]
+tests/test_index.py::test_dimension_des_vecteurs PASSED                  [ 67%]
+tests/test_index.py::test_tous_les_evenements_sont_indexes PASSED        [ 70%]
+tests/test_index.py::test_chaque_chunk_a_ses_metadonnees PASSED          [ 73%]
+tests/test_rag.py::test_departements_cites PASSED                        [ 76%]
+tests/test_rag.py::test_prochain_week_end PASSED                         [ 79%]
+tests/test_rag.py::test_mois_cite_prend_la_prochaine_occurrence PASSED   [ 82%]
+tests/test_rag.py::test_a_lieu_pendant_utilise_les_seances_exactes PASSED [ 85%]
+tests/test_rag.py::test_index_charge PASSED                              [ 88%]
+tests/test_rag.py::test_recherche_exclut_les_evenements_passes PASSED    [ 91%]
+tests/test_rag.py::test_recherche_filtre_departement_et_week_end PASSED  [ 94%]
+tests/test_rag.py::test_repondre_renvoie_reponse_et_sources PASSED       [ 97%]
+tests/test_rag.py::test_question_vide_refusee PASSED                     [100%]
+
+============================== warnings summary ===============================
+tests\conftest.py:10
+  D:\GitProjets\projet 7\tests\conftest.py:10: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.vectorstores import FAISS
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 34 passed, 1 warning in 1.19s ========================

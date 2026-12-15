@@ -1,0 +1,11 @@
+# Lancement de l'API en une commande :  docker compose up --build
+# (construit l'image si besoin, lit la clé dans .env, expose le port 8000)
+services:
+  api:
+    build: .
+    image: puls-events-rag
+    container_name: puls-events
+    env_file: .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
